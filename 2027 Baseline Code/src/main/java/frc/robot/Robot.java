@@ -8,7 +8,6 @@ import edu.wpi.first.util.sendable.SendableRegistry;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.XboxController;
-import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 
 /**
@@ -17,6 +16,16 @@ import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
  * this project, you must also update the manifest file in the resource directory.
  */
 public class Robot extends TimedRobot {
+  //we will need to rewrite this depending on the motor type
+  private final PWMSparkMax m_LeftFrontRotator = new PWMSparkMax(LEFT_FRONT_ROTATOR_ID);
+  private final PWMSparkMax m_LeftFrontMover = new PWMSparkMax(LEFT_FRONT_MOVER_ID);
+  private final PWMSparkMax m_LeftRearRotator = new PWMSparkMax(LEFT_REAR_ROTATOR_ID);
+  private final PWMSparkMax m_LeftRearMover = new PWMSparkMax(LEFT_REAR_MOVER_ID);
+  private final PWMSparkMax m_RightFrontRotator = new PWMSparkMax(RIGHT_FRONT_ROTATOR_ID);
+  private final PWMSparkMax m_RightFrontMover = new PWMSparkMax(RIGHT_FRONT_MOVER_ID);
+  private final PWMSparkMax m_RightRearRotator = new PWMSparkMax(RIGHT_REAR_ROTATOR_ID);
+  private final PWMSparkMax m_RightRearMover = new PWSparkMax(RIGHT_REAR_MOVER_ID);
+
   private final PWMSparkMax m_leftDrive = new PWMSparkMax(0);
   private final PWMSparkMax m_rightDrive = new PWMSparkMax(1);
   private final DifferentialDrive m_robotDrive =
@@ -26,13 +35,9 @@ public class Robot extends TimedRobot {
 
   /** Called once at the beginning of the robot program. */
   public Robot() {
-    SendableRegistry.addChild(m_robotDrive, m_leftDrive);
-    SendableRegistry.addChild(m_robotDrive, m_rightDrive);
 
-    // We need to invert one side of the drivetrain so that positive voltages
-    // result in both sides moving forward. Depending on how your robot's
-    // gearbox is constructed, you might have to invert the left side instead.
-    m_rightDrive.setInverted(true);
+
+   
   }
 
   /** This function is run once each time the robot enters autonomous mode. */
