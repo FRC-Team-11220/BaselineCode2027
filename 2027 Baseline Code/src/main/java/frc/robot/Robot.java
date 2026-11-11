@@ -26,8 +26,8 @@ public class Robot extends TimedRobot {
   private final PWMSparkMax m_RightRearRotator = new PWMSparkMax(RIGHT_REAR_ROTATOR_ID);
   private final PWMSparkMax m_RightRearMover = new PWSparkMax(RIGHT_REAR_MOVER_ID);
 
-  private final PWMSparkMax m_leftDrive = new PWMSparkMax(0);
-  private final PWMSparkMax m_rightDrive = new PWMSparkMax(1);
+  //private final PWMSparkMax m_leftDrive = new PWMSparkMax(0);
+  //private final PWMSparkMax m_rightDrive = new PWMSparkMax(1);
   private final DifferentialDrive m_robotDrive =
       new DifferentialDrive(m_leftDrive::set, m_rightDrive::set);
   private final XboxController m_controller = new XboxController(0);
